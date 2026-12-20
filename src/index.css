@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    background-color: #080a0e;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek iOS scrollbars inside simulated displays */
+.ios-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.ios-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ios-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+.ios-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* 3D Hardware Utilities */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Night Sky Grade 5 Titanium Metallic Finish */
+.titanium-frame {
+  background: linear-gradient(
+    135deg,
+    #2b3342 0%,
+    #191e28 24%,
+    #252d3c 50%,
+    #141821 76%,
+    #2c3546 100%
+  );
+}
+
+.titanium-hinge {
+  background: linear-gradient(
+    90deg,
+    #10141c 0%,
+    #283142 22%,
+    #45526b 45%,
+    #1c222e 65%,
+    #343f54 85%,
+    #12161f 100%
+  );
+}
+
+.titanium-bevel {
+  box-shadow:
+    inset 0 1px 0 0 rgba(186, 204, 235, 0.26),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.65),
+    inset 1px 0 0 0 rgba(165, 186, 224, 0.16),
+    inset -1px 0 0 0 rgba(165, 186, 224, 0.14);
+}
+
+@keyframes ios-jiggle {
+  0%, 100% {
+    transform: rotate(-1.3deg);
+  }
+  50% {
+    transform: rotate(1.3deg);
+  }
+}
+
+.animate-jiggle {
+  animation: ios-jiggle 0.26s ease-in-out infinite;
+}
